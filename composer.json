@@ -12,6 +12,9 @@
   "extra": {
     "namespace": "Starbug\\Storm"
   },
+  "require": {
+    "starbug/display": "^0.9"
+  },
   "autoload": {
     "psr-4": {
       "Starbug\\Storm\\": "src/"
