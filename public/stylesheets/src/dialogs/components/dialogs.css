@@ -1,0 +1,66 @@
+// Native <dialog> replaces the bootstrap .modal container and .modal-backdrop.
+//
+// <dialog> is the full viewport scroll container that .modal was, so the theme's
+// existing .modal-dialog and .modal-content rules (width cap, margins, box
+// shadow) apply to the box inside it unchanged.
+//
+// The box sizing lives on dialog rather than dialog[open]: closing removes the
+// open attribute immediately, and the display transition keeps the element
+// visible until it finishes, which would otherwise resize it mid transition.
+
+dialog {
+  // strip the user agent dialog box: the box is .modal-content
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  -webkit-overflow-scrolling: touch;
+
+  opacity: 0;
+  transform: translate(0, -25%);
+  transition:
+    opacity 0.3s ease-out,
+    transform 0.3s ease-out,
+    overlay 0.3s ease-out allow-discrete,
+    display 0.3s ease-out allow-discrete;
+}
+
+dialog[open] {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+// Before open state, declared after dialog[open] so the specificity resolves to it
+@starting-style {
+  dialog[open] {
+    opacity: 0;
+    transform: translate(0, -25%);
+  }
+}
+
+dialog::backdrop {
+  background-color: transparent;
+  transition:
+    display 0.3s allow-discrete,
+    overlay 0.3s allow-discrete,
+    background-color 0.7s;
+}
+
+dialog[open]::backdrop {
+  background-color: rgb(0 0 0 / 50%);
+}
+
+// This starting-style rule cannot be nested inside the above selector, because
+// the nesting selector cannot represent pseudo-elements.
+@starting-style {
+  dialog[open]::backdrop {
+    background-color: transparent;
+  }
+}

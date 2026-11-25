@@ -50,6 +50,7 @@
 @import "./components/tooltips.css";
 @import "./components/loading.css";
 @import "./bootstrap/modals.css";
+@import "./dialogs/components/dialogs.css";
 @import "./dijit/index.css";
 
 
