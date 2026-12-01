@@ -1,25 +1,10 @@
-define(["dojo/dom-class", "dojo/window"], function(domClass, win) {
-	return function() {
-		var body = document.body;
+define(["dojo/dom-class"], function(domClass) {
+	return function(open) {
 		var panel = document.getElementById("left-panel");
-		domClass.toggle(panel, "dn");
-		domClass.toggle(panel, "flex");
-		if (domClass.contains(panel, "flex")) {
-			panel.parentNode.style.gridTemplateColumns = "220px 1fr";
-		} else {
-			panel.parentNode.style.gridTemplateColumns = "1fr";
-		}
-		return;
-		var html = body.parentNode;
-		var screen = win.getBox();
-		if (!domClass.contains(body, "menu-on-top")){
-			domClass.toggle(html, "hidden-menu-mobile-lock");
-			domClass.toggle(body, "hidden-menu");
-			domClass.remove(body, "minified");
-		} else if (domClass.contains(body, "menu-on-top") && screen.w < 979 ) {
-			domClass.toggle(html, "hidden-menu-mobile-lock");
-			domClass.toggle(body, "hidden-menu");
-			domClass.remove(body, "minified");
-		}
+		if (!panel) return;
+		if (typeof open !== "boolean") open = !domClass.contains(panel, "flex");
+		domClass.toggle(panel, "dn", !open);
+		domClass.toggle(panel, "flex", open);
+		panel.parentNode.style.gridTemplateColumns = open ? "220px minmax(0, 1fr)" : "minmax(0, 1fr)";
 	};
 });
